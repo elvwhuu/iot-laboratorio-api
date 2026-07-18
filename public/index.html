@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <title>Laboratorio IoT</title>
+
+  <link rel="stylesheet" href="/styles.css">
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="/dashboard.js" defer></script>
+</head>
+
+<body>
+  <header class="encabezado">
+    <div>
+      <h1>Laboratorio de Cómputo IoT</h1>
+      <p>Monitoreo ambiental y de ocupación en tiempo real</p>
+    </div>
+
+    <div id="conexion" class="conexion">
+      Conectando...
+    </div>
+  </header>
+
+  <main class="contenedor">
+    <section id="alertaGeneral" class="alerta normal">
+      Sistema operando dentro de los parámetros establecidos
+    </section>
+
+    <section class="tarjetas">
+      <article class="tarjeta">
+        <span class="etiqueta">Temperatura</span>
+        <strong id="temperatura">-- °C</strong>
+        <span id="estadoTemperatura">Sin datos</span>
+      </article>
+
+      <article class="tarjeta">
+        <span class="etiqueta">Ocupación</span>
+        <strong id="personas">-- / 30</strong>
+        <span id="estadoAforo">Sin datos</span>
+      </article>
+
+      <article class="tarjeta">
+        <span class="etiqueta">Iluminación</span>
+        <strong id="luces">--</strong>
+        <span id="modoIluminacion">Sin datos</span>
+      </article>
+
+      <article class="tarjeta">
+        <span class="etiqueta">Ventilación</span>
+        <strong id="ventilador">--</strong>
+        <span>Umbral térmico: 27 °C</span>
+      </article>
+    </section>
+
+    <section class="panel">
+      <div class="titulo-panel">
+        <h2>Historial de temperatura</h2>
+        <span>Últimos registros recibidos</span>
+      </div>
+
+      <div class="contenedor-grafico">
+        <canvas id="graficoTemperatura"></canvas>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="titulo-panel">
+        <h2>Historial de telemetría</h2>
+        <span id="ultimaActualizacion">Sin actualizar</span>
+      </div>
+
+      <div class="tabla-contenedor">
+        <table>
+          <thead>
+            <tr>
+              <th>Fecha</th>
+              <th>Temperatura</th>
+              <th>Personas</th>
+              <th>Luces</th>
+              <th>Ventilador</th>
+              <th>Modo</th>
+            </tr>
+          </thead>
+
+          <tbody id="tablaTelemetria">
+            <tr>
+              <td colspan="6">Esperando información...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Prototipo académico de monitoreo IoT
+  </footer>
+</body>
+</html>
