@@ -1,5 +1,5 @@
 const CAPACIDAD = 30;
-const INTERVALO_ACTUALIZACION = 5000;
+const INTERVALO_ACTUALIZACION = 2000;
 
 let graficoTemperatura = null;
 
